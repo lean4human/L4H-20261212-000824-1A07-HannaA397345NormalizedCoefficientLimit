@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero and degree one are in the domain before the tail formula begins at degree two.",
+      "clause": "coefficient-domain",
+      "conclusion": "The quantified witness is an integer sequence on the stated index set, as required by the generating series.",
+      "definitions": "The witness is the integer coefficient sequence named in the OEIS entry and used in both translations.",
+      "dependencies": "The index and value types use the natural numbers and integers from Mathlib. The fixed source correspondence identifies the witness.",
+      "hypotheses": "The OEIS offset starts the sequence at zero, and the defining equation applies to the designated witness.",
+      "nonvacuity": "At parameter five, the fixed source correspondence supplies an actual integer coefficient sequence satisfying the equation.",
+      "quantifiers": "The coefficient function accepts every natural index, including zero, and returns an integer.",
+      "scope_and_credit": "This clause identifies the coefficient domain of the OEIS sequence credited to entry author Paul D. Hanna.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and first degrees of the exponent are handled before division, matching the isolated linear term of the source formula.",
+      "clause": "formal-series-identity",
+      "conclusion": "The weight multiplies the coefficient with the same index, giving the full self-referential identity in the source entry name.",
+      "definitions": "The left series uses the rational images of the integer coefficients. The exponent has zero constant term and degree one coefficient one.",
+      "dependencies": "Mathlib supplies formal power series construction, the formal exponential, and substitution into a series with zero constant term.",
+      "hypotheses": "Substitution uses the formal exponential over the rationals. At each degree of at least two, five times the square of the degree is nonzero.",
+      "nonvacuity": "The reverse direction of the fixed source equivalence proves the defining equation for the canonical sequence at parameter five.",
+      "quantifiers": "The formal power series equality determines coefficients at every natural degree, with separate branches at degree zero and degree one.",
+      "scope_and_credit": "The entry Name and the opening of its Formula field supply the defining identity and the generating series convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence coefficients at zero and one both equal one. The exponent tail starts at degree two.",
+      "clause": "sequence-uniqueness",
+      "conclusion": "The conjunction requires an existing witness and uniqueness. The constant and linear coefficients of the formal exponential give the stated initial values.",
+      "definitions": "The source relation uses the rational image of each integer coefficient. The integer embedding into the rationals is injective.",
+      "dependencies": "The fixed source equivalence and injectivity of the integer embedding justify the identification independently of any convergence claim.",
+      "hypotheses": "The uniqueness implication assumes the second candidate satisfies the same formal equation with the same indexing and weights.",
+      "nonvacuity": "The fixed coefficientwise equivalence at parameter five shows that the equation selects an actual and unique integer sequence.",
+      "quantifiers": "One integer sequence satisfies the source relation, and every natural-indexed integer sequence satisfying it equals that witness.",
+      "scope_and_credit": "The two initial values appear in Formula item six and the Example field. The fixed Trureturing declaration establishes the defining correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization at index zero is defined because both factors of the denominator equal one. Natural atTop expresses the full tail.",
+      "clause": "normalized-limit",
+      "conclusion": "A finite real witness differs from zero and is the limit of the normalized coefficient sequence in the real topology.",
+      "definitions": "Each coefficient is viewed as a real and divided by the product of five to its index and the square of the factorial of that index.",
+      "dependencies": "Mathlib provides the real neighborhood filter and natural atTop. The fixed defining correspondence justifies the specific sequence used.",
+      "hypotheses": "The sequence is already fixed by the formal identity and the uniqueness clause. The limit statement uses the full natural tail.",
+      "nonvacuity": "The unique sequence and the positive denominator define normalized values at every index. Their convergence to a nonzero limit is the open claim.",
+      "quantifiers": "There exists a real limit for the fixed sequence, and convergence is along all natural indices tending to infinity.",
+      "scope_and_credit": "The unsigned second OEIS comment supplies the limit conjecture. The following comment credits Václav Kotěšovec for a numerical estimate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e8db36ddf2f27351f2e5c8094de24d2be70afb0aee65e79018fe9372280ad205",
+  "repository": "lean4human/L4H-20261212-000824-1A07-HannaA397345NormalizedCoefficientLimit",
+  "reviewer_operation": "site-review-bVCJjThvxza1-FNcsOKcXP9kxJYU_EPz2yNMm3wN1-4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry Name equation, zero offset, and the opening of Formula identify the coefficient sequence. Formula item six and the Example field give the initial coefficients. The second comment asks for a finite nonzero normalized limit over the natural indices, which the manuscript and Lean target both express. The first comment gives a separate parity assertion, and the numerical values in the comments illustrate the limit observation.",
+  "source_digest": "516778b6693df226c6bf4bbed9cfe4ba42a0ad5b711f20b78838731683e50ddd",
+  "target_id": "proposition"
+}

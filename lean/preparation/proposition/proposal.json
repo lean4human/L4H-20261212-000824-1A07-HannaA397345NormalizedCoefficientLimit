@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the integer sequence A397345, indexed from zero, whose ordinary generating series satisfies",
+      "id": "coefficient-domain",
+      "lean_fragment": "∃ a : ℕ → ℤ,\n    satisfiesSource a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nA(x)=\\sum_{n=0}^{\\infty} a(n)x^n\n=\\exp\\!\\left(x+\\sum_{n=2}^{\\infty}\n              \\frac{5n^2-1}{5n^2}\\,a(n)x^n\\right).\n$$",
+      "id": "formal-series-identity",
+      "lean_fragment": "    let exponent : PowerSeries ℚ :=\n      PowerSeries.mk (fun n =>\n        if n = 0 then 0\n        else if n = 1 then 1\n        else ((5 * (n : ℚ) ^ 2 - 1) * (a n : ℚ)) / (5 * (n : ℚ) ^ 2))\n    PowerSeries.mk (fun n => (a n : ℚ)) = (PowerSeries.exp ℚ).subst exponent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The generating-series equation is an identity in the ring $\\mathbb{Q}[[x]]$ of formal power series. It determines $a(n)$ uniquely, with $a(0)=a(1)=1$. The limit is taken along all natural-number indices tending to infinity.",
+      "id": "sequence-uniqueness",
+      "lean_fragment": "satisfiesSource a ∧\n    (∀ b : ℕ → ℤ, satisfiesSource b → b = a) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that the normalized coefficients converge to a finite nonzero real limit.\n\n$$\n\\exists L\\in\\mathbb{R},\\qquad L\\ne 0\n\\quad\\text{and}\\quad\n\\lim_{n\\to\\infty}\\frac{a(n)}{5^n(n!)^2}=L.\n$$",
+      "id": "normalized-limit",
+      "lean_fragment": "∃ limit : ℝ, limit ≠ 0 ∧\n      Filter.Tendsto\n        (fun n : ℕ => (a n : ℝ) / ((5 : ℝ) ^ n * (Nat.factorial n : ℝ) ^ 2))\n        Filter.atTop (nhds limit)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-231427283eff9dd9e46a4737405b706d3f88dd5d",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies the unique integer coefficient sequence and asks whether its normalized terms converge to a finite real value different from zero.",
+      "credit": "The OEIS entry credits Paul D. Hanna as its author. The limit observation appears in an unsigned comment, followed by a numerical estimate credited to Václav Kotěšovec.",
+      "motivation": "The conjecture asks whether the power of five and the square of the factorial capture the leading growth of the coefficients of the self-referential formal series.",
+      "statement": "Let $a(n)$ be the integer sequence A397345, indexed from zero, whose ordinary generating series satisfies\n\n$$\nA(x)=\\sum_{n=0}^{\\infty} a(n)x^n\n=\\exp\\!\\left(x+\\sum_{n=2}^{\\infty}\n              \\frac{5n^2-1}{5n^2}\\,a(n)x^n\\right).\n$$\n\nThe conjecture asserts that the normalized coefficients converge to a finite nonzero real limit.\n\n$$\n\\exists L\\in\\mathbb{R},\\qquad L\\ne 0\n\\quad\\text{and}\\quad\n\\lim_{n\\to\\infty}\\frac{a(n)}{5^n(n!)^2}=L.\n$$",
+      "title": "The normalized coefficient limit conjecture for OEIS A397345"
+    },
+    "zh": {
+      "contribution": "形式化目标确定唯一的整数系数数列，并询问归一化后沿全部自然数下标能否收敛到有限的非零实数。",
+      "credit": "该 OEIS 条目署名 Paul D. Hanna。提出极限观察的评论未单独署名，后续数值估计由 Václav Kotěšovec 提供。",
+      "motivation": "这个猜想检验五的下标次幂与下标阶乘平方的乘积能否刻画自指形式生成级数系数的主阶增长。",
+      "statement": "设 $a(n)$ 为从零开始编号的整数数列 A397345，其普通生成级数满足下式。\n\n$$\nA(x)=\\sum_{n=0}^{\\infty} a(n)x^n\n=\\exp\\!\\left(x+\\sum_{n=2}^{\\infty}\n              \\frac{5n^2-1}{5n^2}\\,a(n)x^n\\right).\n$$\n\n猜想断言归一化系数收敛到某个有限非零实数。\n\n$$\n\\exists L\\in\\mathbb{R},\\qquad L\\ne 0\n\\quad\\text{and}\\quad\n\\lim_{n\\to\\infty}\\frac{a(n)}{5^n(n!)^2}=L.\n$$",
+      "title": "OEIS A397345 的归一化系数极限猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-000824-1A07-HannaA397345NormalizedCoefficientLimit",
+  "review_scope": {
+    "boundary_cases": "The exponent has constant term zero and linear term one. The source sequence starts with two ones, and its normalization is defined even at index zero.",
+    "correspondence": {
+      "conclusion": "The normalized sequence converges along all natural indices to a real number different from zero.",
+      "correspondence": "The natural index, integer coefficients, rational formal identity, uniqueness, and real limit of the normalized terms in Lean match the manuscript.",
+      "definitions": "The integer sequence starts at zero. Its ordinary generating series satisfies the displayed formal exponential equation over the rationals.",
+      "hypotheses": "The same sequence occurs on both sides of the defining identity. The initial coefficients and uniqueness follow from that identity.",
+      "reviewer": "site-review-bVCJjThvxza1-FNcsOKcXP9kxJYU_EPz2yNMm3wN1-4",
+      "scope": "The second comment poses the asymptotic question for A397345. The first comment states the separately registered parity equivalence, and the third gives a numerical estimate.",
+      "source_statement": "The second comment of OEIS entry A397345 says that the normalized coefficient limit appears finite and nonzero. The Name, Offset, and opening of Formula specify the sequence."
+    },
+    "dependencies": "The target uses Mathlib formal power series, the formal exponential, and real convergence. The fixed source correspondence establishes the sequence identification.",
+    "domains": "The sequence is indexed by natural numbers starting at zero, the coefficients are integers, the series is rational, and the normalized convergence takes place over the reals.",
+    "nonvacuity": "The fixed source correspondence at parameter five supplies the unique integer sequence satisfying the defining equation. The denominator is positive at every index.",
+    "preparer": "site-publication-231427283eff9dd9e46a4737405b706d3f88dd5d",
+    "reviewer": "site-review-bVCJjThvxza1-FNcsOKcXP9kxJYU_EPz2yNMm3wN1-4",
+    "source_sha256": "516778b6693df226c6bf4bbed9cfe4ba42a0ad5b711f20b78838731683e50ddd",
+    "target_digest": "214e6ee19b026bd375c759a02707c0e11d7af9e1c255058b5284064c81959429"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS entry A397345. Name, Offset, opening line of the Formula field, and second paragraph of the Comments field.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is the credited author of the entry. The second comment is unsigned in the fixed text. Václav Kotěšovec supplied the numerical estimate in the following comment.",
+    "revision": "231427283eff9dd9e46a4737405b706d3f88dd5d",
+    "sha256": "516778b6693df226c6bf4bbed9cfe4ba42a0ad5b711f20b78838731683e50ddd"
+  },
+  "source_digest": "516778b6693df226c6bf4bbed9cfe4ba42a0ad5b711f20b78838731683e50ddd",
+  "sources": {
+    "README.md": {
+      "sha256": "516778b6693df226c6bf4bbed9cfe4ba42a0ad5b711f20b78838731683e50ddd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let satisfiesSource (a : ℕ → ℤ) : Prop :=\n    let exponent : PowerSeries ℚ :=\n      PowerSeries.mk (fun n =>\n        if n = 0 then 0\n        else if n = 1 then 1\n        else ((5 * (n : ℚ) ^ 2 - 1) * (a n : ℚ)) / (5 * (n : ℚ) ^ 2))\n    PowerSeries.mk (fun n => (a n : ℚ)) = (PowerSeries.exp ℚ).subst exponent\n  ∃ a : ℕ → ℤ,\n    satisfiesSource a ∧\n    (∀ b : ℕ → ℤ, satisfiesSource b → b = a) ∧\n    ∃ limit : ℝ, limit ≠ 0 ∧\n      Filter.Tendsto\n        (fun n : ℕ => (a n : ℝ) / ((5 : ℝ) ^ n * (Nat.factorial n : ℝ) ^ 2))\n        Filter.atTop (nhds limit)\n",
+    "state": "preparing",
+    "target_digest": "214e6ee19b026bd375c759a02707c0e11d7af9e1c255058b5284064c81959429"
+  },
+  "target_id": "proposition"
+}
