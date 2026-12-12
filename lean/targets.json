@@ -24,6 +24,30 @@
           "value": "该猜想检验用五的幂与阶乘平方归一化能否刻画这一形式生成级数系数的主阶增长。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent has constant term zero and linear term one. The source sequence starts with two ones, and its normalization is defined even at index zero.",
+        "correspondence": {
+          "conclusion": "The normalized sequence converges along all natural indices to a real number different from zero.",
+          "correspondence": "The natural index, integer coefficients, rational formal identity, uniqueness, and real limit of the normalized terms in Lean match the manuscript.",
+          "definitions": "The integer sequence starts at zero. Its ordinary generating series satisfies the displayed formal exponential equation over the rationals.",
+          "hypotheses": "The same sequence occurs on both sides of the defining identity. The initial coefficients and uniqueness follow from that identity.",
+          "reviewer": "site-review-bVCJjThvxza1-FNcsOKcXP9kxJYU_EPz2yNMm3wN1-4",
+          "scope": "The second comment poses the asymptotic question for A397345. The first comment states the separately registered parity equivalence, and the third gives a numerical estimate.",
+          "source_statement": "The second comment of OEIS entry A397345 says that the normalized coefficient limit appears finite and nonzero. The Name, Offset, and opening of Formula specify the sequence."
+        },
+        "dependencies": "The target uses Mathlib formal power series, the formal exponential, and real convergence. The fixed source correspondence establishes the sequence identification.",
+        "domains": "The sequence is indexed by natural numbers starting at zero, the coefficients are integers, the series is rational, and the normalized convergence takes place over the reals.",
+        "evidence": {
+          "audit_sha256": "e548c0e74f1e89842809f3ff1594331bb8102797f4b79d7582cfbbcc37c198e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e8db36ddf2f27351f2e5c8094de24d2be70afb0aee65e79018fe9372280ad205"
+        },
+        "nonvacuity": "The fixed source correspondence at parameter five supplies the unique integer sequence satisfying the defining equation. The denominator is positive at every index.",
+        "preparer": "site-publication-231427283eff9dd9e46a4737405b706d3f88dd5d",
+        "reviewer": "site-review-bVCJjThvxza1-FNcsOKcXP9kxJYU_EPz2yNMm3wN1-4",
+        "source_sha256": "516778b6693df226c6bf4bbed9cfe4ba42a0ad5b711f20b78838731683e50ddd",
+        "target_digest": "214e6ee19b026bd375c759a02707c0e11d7af9e1c255058b5284064c81959429"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "231427283eff9dd9e46a4737405b706d3f88dd5d",
         "sha256": "516778b6693df226c6bf4bbed9cfe4ba42a0ad5b711f20b78838731683e50ddd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "214e6ee19b026bd375c759a02707c0e11d7af9e1c255058b5284064c81959429"
     }
   }
